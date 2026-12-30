@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinch in, pinch out</title>
+</head>
+<body>
+      <h1>Some preamble</h1>
+    <p>I was playing around in Photoshop and ended up with these. Honestly they’re weird. Kind of trippy.</p>
+    <p>Don’t take my word for it. Pinch in and out yourself, go slow, then let go of the zoom and give it a second to redraw. See what your screen does.</p>
+<p style="position:sticky;top:0;background:white;margin:0;padding:8px 0">
+Zoom (drag slowly): <input id="z" type="range" min="200" max="3000" step="10" style="width:100%">
+</p>
+
+
+  <a href="cursed-1.png"><img style="width:100%" src="cursed-1.png" alt=""></a>
+  <p><a href="cursed-1.png" download="cursed-1.png">Download cursed-1.png</a></p>
+  <a href="cursed-2.png"><img style="width:100%" src="cursed-2.png" alt=""></a>
+  <p><a href="cursed-2.png" download="cursed-2.png">Download cursed-2.png</a></p>
+
+<script>
+var z = document.getElementById('z');
+var imgs = document.querySelectorAll('img');
+imgs.forEach(function (i, n) {
+  var el = i.parentNode.tagName === 'A' ? i.parentNode : i;
+  var box = document.createElement('div');
+  box.style.cssText = 'width:100%;max-width:600px;aspect-ratio:1;overflow:auto';
+  el.parentNode.insertBefore(box, el);
+  box.appendChild(el);
+  i.style.imageRendering = n === 0 ? 'pixelated' : 'auto';
+});
+function size() {
+  imgs.forEach(function (i) { i.style.width = z.value / devicePixelRatio + 'px'; });
+}
+z.value = Math.floor(imgs[0].parentNode.closest('div').clientWidth * devicePixelRatio / 10) * 10;
+z.oninput = size;
+size();
+</script>
+<p><a href="https://moishi7.github.io">My graphic design website</a></p>
+</body>
+</html>
